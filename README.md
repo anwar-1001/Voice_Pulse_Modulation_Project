@@ -20,7 +20,7 @@ A communication-systems project that sends a voice recording through five pulse-
 | [`02-audio-output/`](02-audio-output/) | Original recording and the reconstructed voice after processing for each technique |
 | [`03-presentation/`](03-presentation/) | Project defence presentation (PDF) |
 | [`04-windows-app/`](04-windows-app/) | Standalone Windows app (no MATLAB needed) plus its C++ source |
-| [`05-android-app/`](05-android-app/) | Android app (APK) implementing the same project without MATLAB |
+| [`05-android-app/`](05-android-app/) | Android app (APK + Kotlin source in `source/`) implementing the same project without MATLAB |
 | [`docs/`](docs/) | Live presentation website (GitHub Pages) |
 
 ## Results at 9 dB channel SNR
