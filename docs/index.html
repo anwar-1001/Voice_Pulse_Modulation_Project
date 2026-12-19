@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Pulse Modulation — Live Presentation</title>
+<meta name="description" content="Voice Communication System Using Analog and Digital Pulse Modulation: PAM, PWM, PPM, PCM and DM compared over an AWGN channel.">
+<style>
+  :root{--bg:#0b1020;--card:#141b33;--text:#eef1ff;--muted:#aab3d6;--accent:#5eead4;--accent2:#93c5fd;--line:#26305a}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 20% -10%,#1d2a5e,transparent),var(--bg);color:var(--text);line-height:1.55}
+  main{max-width:980px;margin:0 auto;padding:28px 18px 64px}
+  .kicker{letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-size:.78rem;font-weight:700}
+  h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.12;margin:.35em 0}
+  h2{font-size:1.45rem;margin:0 0 .5em} p{color:var(--muted)} strong{color:var(--text)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .tile{background:#0f1730;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .tile h3{margin:.1em 0 .35em;color:var(--accent2)}
+  table{width:100%;border-collapse:collapse;font-size:.95rem} th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--accent)} .best{color:var(--accent);font-weight:700}
+  a{color:var(--accent2)} .btn{display:inline-block;background:var(--accent);color:#06251f;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:999px;margin:6px 8px 6px 0}
+  .btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  audio{width:100%;margin-top:8px} .small{font-size:.88rem}
+  footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Communication Systems · Project Defence</p>
+  <h1>Voice Communication System Using Analog and Digital Pulse Modulation</h1>
+  <p>MATLAB design, AWGN channel simulation and multi-SNR performance analysis
+     (<strong>PAM, PWM, PPM, PCM, DM</strong>).</p>
+  <p>Beni-Suef University · Faculty of Engineering · Department of Electronics &amp; Communication Engineering · Academic year 2026/2027</p>
+  <p>
+    <a class="btn" href="https://github.com/anwar-1001/Voice_Pulse_Modulation_Project">Open the GitHub repository</a>
+    <a class="btn alt" href="https://github.com/anwar-1001/Voice_Pulse_Modulation_Project/blob/main/03-presentation/Voice-Pulse-Modulation-Presentation.pdf">Presentation PDF</a>
+  </p>
+
+  <section>
+    <h2>Analog pulses carry the message in shape, digital pulses in bits</h2>
+    <div class="grid">
+      <div class="tile"><h3>PAM · pulse amplitude</h3><p>Simple and bandwidth-efficient, but sensitive to noise.</p></div>
+      <div class="tile"><h3>PWM · pulse width</h3><p>Constant amplitude, but needs wider bandwidth.</p></div>
+      <div class="tile"><h3>PPM · pulse position</h3><p>Narrow pulses give high peak SNR and strong noise immunity, at high bandwidth.</p></div>
+      <div class="tile"><h3>PCM · 8-bit quantisation</h3><p>256 levels, bipolar NRZ, regenerative receiver. Rate = 8 kHz × 8 = 64 kbps.</p></div>
+      <div class="tile"><h3>DM · delta modulation</h3><p>1-bit differential coding at 8× oversampling (64 kHz, 64 kbps). Trades granular noise against slope overload.</p></div>
+      <div class="tile"><h3>Sampling</h3><p>Voice band filtered at 3.4 kHz, sampled at Fs = 8 kHz (Nyquist, 1.2 kHz guard band).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Seven stages take a voice recording to a scored output</h2>
+    <p><strong>1</strong> Voice acquisition → <strong>2</strong> Signal preparation → <strong>3</strong> Transmitter (5 schemes) →
+       <strong>4</strong> AWGN channel → <strong>5</strong> Receiver &amp; decision → <strong>6</strong> Voice reconstruction →
+       <strong>7</strong> Performance analysis.</p>
+    <p class="small">Input: my_voice.wav · 24 kHz · 7.96 s, mono. Prepared: 3.4 kHz filter, Fs = 8 kHz, 63,680 samples.
+       Simulation time base: 64 samples/frame, 512 kHz. Channel: power-normalised AWGN, 9 dB primary point, 0–30 dB sweep.</p>
+  </section>
+
+  <section>
+    <h2>Primary results at 9 dB channel SNR</h2>
+    <table>
+      <tr><th>Technique</th><th>Type</th><th>MSE</th><th>Output SNR</th><th>BER</th><th>Listening quality</th></tr>
+      <tr><td class="best">PCM</td><td>Digital</td><td>5.65e-6</td><td class="best">37.96 dB</td><td>0</td><td>Crystal clear, matches original</td></tr>
+      <tr><td>PPM</td><td>Analog</td><td>8.43e-5</td><td>26.22 dB</td><td>N/A</td><td>Very clean, quiet background</td></tr>
+      <tr><td>PAM</td><td>Analog</td><td>2.04e-3</td><td>12.38 dB</td><td>N/A</td><td>Intelligible, steady hiss</td></tr>
+      <tr><td>DM</td><td>Digital</td><td>5.47e-3</td><td>8.10 dB</td><td>0</td><td>Quiet pauses, muffled peaks</td></tr>
+      <tr><td>PWM</td><td>Analog</td><td>6.30e-3</td><td>7.49 dB</td><td>N/A</td><td>Loudest continuous hiss</td></tr>
+    </table>
+    <p>Digital PCM gives the best voice quality at equal bit rate. Matched-filter PPM is the best analog
+       and extreme-noise system (25.89 dB at 0 dB). PAM beats PWM by about 5 dB, while fixed-step DM
+       trails PCM at 64 kbps because loud transients clip from slope overload.</p>
+  </section>
+
+  <section>
+    <h2>Listen: original vs reconstructed</h2>
+    <div class="grid">
+      <div class="tile"><h3>Original (8 kHz)</h3><audio controls preload="none" src="https://raw.githubusercontent.com/anwar-1001/Voice_Pulse_Modulation_Project/main/02-audio-output/original_8k.wav"></audio></div>
+      <div class="tile"><h3>PCM — 37.96 dB</h3><audio controls preload="none" src="https://raw.githubusercontent.com/anwar-1001/Voice_Pulse_Modulation_Project/main/02-audio-output/rec_PCM.wav"></audio></div>
+      <div class="tile"><h3>PPM — 26.22 dB</h3><audio controls preload="none" src="https://raw.githubusercontent.com/anwar-1001/Voice_Pulse_Modulation_Project/main/02-audio-output/rec_PPM.wav"></audio></div>
+      <div class="tile"><h3>PAM — 12.38 dB</h3><audio controls preload="none" src="https://raw.githubusercontent.com/anwar-1001/Voice_Pulse_Modulation_Project/main/02-audio-output/rec_PAM.wav"></audio></div>
+      <div class="tile"><h3>DM — 8.10 dB</h3><audio controls preload="none" src="https://raw.githubusercontent.com/anwar-1001/Voice_Pulse_Modulation_Project/main/02-audio-output/rec_DM.wav"></audio></div>
+      <div class="tile"><h3>PWM — 7.49 dB</h3><audio controls preload="none" src="https://raw.githubusercontent.com/anwar-1001/Voice_Pulse_Modulation_Project/main/02-audio-output/rec_PWM.wav"></audio></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Try it without MATLAB</h2>
+    <p>The same project also runs as standalone apps:</p>
+    <p>
+      <a class="btn" href="https://github.com/anwar-1001/Voice_Pulse_Modulation_Project/blob/main/04-windows-app/VoicePulse-Windows.exe">Windows app (.exe)</a>
+      <a class="btn alt" href="https://github.com/anwar-1001/Voice_Pulse_Modulation_Project/blob/main/05-android-app/VoicePulse-1.1.apk">Android app (.apk)</a>
+    </p>
+  </section>
+
+  <footer>
+    Team: Rana Abdelazeem, Soaad Mohamed, Habiba Hatem, Omar Magdy, Fatma Ayman, Mahmoud Ahmed Anwar, Ali Mohamed Helal.<br>
+    Supervisors: Dr. Mohamed Faisal · Eng. Eman Mohamed.
+  </footer>
+</main>
+</body>
+</html>
