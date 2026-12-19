@@ -12,9 +12,9 @@
   .kicker{letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-size:.78rem;font-weight:700}
   h1{font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.12;margin:.35em 0}
   h2{font-size:clamp(2rem,4vw,2.9rem);line-height:1.2;margin:0 0 .7em} p{color:var(--muted)} strong{color:var(--text)}
-  section{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(34px,6vw,72px);margin:56px 0;min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+  section{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(34px,6vw,72px);margin:56px 0;display:flex;flex-direction:column;justify-content:center}
   section.hero{min-height:96vh;background:transparent;border:none;padding-top:20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:18px}
+  .grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:18px}
   .tile{background:#0f1730;border:1px solid var(--line);border-radius:20px;padding:32px;min-height:240px;display:flex;flex-direction:column;justify-content:center}
   .tile h3{margin:.1em 0 .5em;color:var(--accent2);font-size:1.55rem}
   table{width:100%;border-collapse:collapse;font-size:1.08rem;margin:18px 0} th,td{padding:18px 12px;border-bottom:1px solid var(--line);text-align:left}
@@ -53,9 +53,15 @@
 
   <section>
     <h2>Seven stages take a voice recording to a scored output</h2>
-    <p><strong>1</strong> Voice acquisition → <strong>2</strong> Signal preparation → <strong>3</strong> Transmitter (5 schemes) →
-       <strong>4</strong> AWGN channel → <strong>5</strong> Receiver &amp; decision → <strong>6</strong> Voice reconstruction →
-       <strong>7</strong> Performance analysis.</p>
+    <div class="grid">
+      <div class="tile"><h3>Stage 1 · Voice acquisition</h3><p>my_voice.wav · 24 kHz · 7.96 s, mono.</p></div>
+      <div class="tile"><h3>Stage 2 · Signal preparation</h3><p>3.4 kHz anti-alias filter, sampled at Fs = 8 kHz, 63,680 samples, normalised.</p></div>
+      <div class="tile"><h3>Stage 3 · Transmitter</h3><p>Five schemes: PAM, PWM, PPM, PCM and DM, on a 512 kHz simulation time base (64 samples per frame).</p></div>
+      <div class="tile"><h3>Stage 4 · AWGN channel</h3><p>Power-normalised AWGN, 9 dB primary test point, with a 0–30 dB noise sweep.</p></div>
+      <div class="tile"><h3>Stage 5 · Receiver &amp; decision</h3><p>Each scheme has its own receiver: amplitude/duty/position detectors for analog, regenerative detection for PCM and DM.</p></div>
+      <div class="tile"><h3>Stage 6 · Voice reconstruction</h3><p>The received signal is rebuilt into voice for every technique — listen to the results below.</p></div>
+      <div class="tile"><h3>Stage 7 · Performance analysis</h3><p>MSE, output SNR, BER and listening quality, ranked in the results table below.</p></div>
+    </div>
     <p class="small">Input: my_voice.wav · 24 kHz · 7.96 s, mono. Prepared: 3.4 kHz filter, Fs = 8 kHz, 63,680 samples.
        Simulation time base: 64 samples/frame, 512 kHz. Channel: power-normalised AWGN, 9 dB primary point, 0–30 dB sweep.</p>
   </section>
