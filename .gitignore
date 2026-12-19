@@ -1,0 +1,6 @@
+*.asv
+*.m~
+slprj/
+sccprj/
+codegen/
+*.lnk
