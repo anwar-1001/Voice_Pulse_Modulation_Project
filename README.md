@@ -56,10 +56,10 @@ pulse_mod_app
 ```
 
 ### Windows app (no MATLAB)
-Download and run `04-windows-app/VoicePulse-Windows.exe` on Windows 10/11. Nothing to install.
+Download [`VoicePulse-Windows.exe`](https://github.com/anwar-1001/Voice_Pulse_Modulation_Project/releases/download/v1.1/VoicePulse-Windows.exe) from the [latest release](https://github.com/anwar-1001/Voice_Pulse_Modulation_Project/releases/latest) and run it on Windows 10/11. Nothing to install. (Also kept in `04-windows-app/`.)
 
 ### Android app (no MATLAB)
-Install `05-android-app/VoicePulse-1.1.apk` on an Android phone.
+Download [`VoicePulse-1.1.apk`](https://github.com/anwar-1001/Voice_Pulse_Modulation_Project/releases/download/v1.1/VoicePulse-1.1.apk) from the [latest release](https://github.com/anwar-1001/Voice_Pulse_Modulation_Project/releases/latest) and install it on an Android phone. (Also kept in `05-android-app/`.)
 
 ## Team & supervision
 
